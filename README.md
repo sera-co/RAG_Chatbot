@@ -1,62 +1,79 @@
-# FinanceWise – Your Personal Finance Knowledge Assistant
+# 📚 StudyMate AI – Your Personal Study Planning Assistant
 
 ## 1. Project Overview
 
-FinanceWise is a Retrieval-Augmented Generation (RAG) chatbot that answers questions about personal finance using information from its knowledge base.
+StudyMate AI is an AI-powered study planning assistant designed to help students organise their study schedules and prepare for exams.
 
-It helps users understand topics such as:
-- Financial awareness
-- Interest and compound interest
-- Inflation
-- Budgeting and saving
-- Responsible borrowing
-- Credit scores
-- Financial inclusion
-- Digital banking
+It uses Google's Gemini API to understand student questions, perform calculations using custom tools, and remember information shared earlier in the conversation.
 
-The chatbot uses Google's Gemini API to understand questions and generate answers based only on the uploaded documents.
+Students can use StudyMate AI to:
+- Calculate the number of days remaining until an exam.
+- Divide available study hours equally among different subjects.
+- Get practical study tips and suggestions.
+- Remember personal study preferences during a conversation.
+- Get help with organising their study routines.
 
 ## 2. Technologies Used
 
-- **Python** – Main programming language
-- **Streamlit** – User interface
-- **LangChain** – Connecting the different RAG components
-- **Gemini API** – Text embeddings and answer generation
-- **InMemoryVectorStore** – Storing and retrieving document embeddings
-- **PyPDF** – Reading PDF documents
+- **Python** – Main programming language.
+- **Streamlit** – User interface.
+- **LangChain** – Connecting the language model with custom tools.
+- **Gemini API** – AI model used to understand questions and generate responses.
+- **LangChain Tools** – Creating and managing custom Python tools.
 
-## 3. Knowledge Base Documents
+## 3. Main Features
 
-FinanceWise uses two publicly available documents from the Reserve Bank of India (RBI).
+1. **Exam Countdown:** Calculates the number of days remaining until an exam.
+2. **Study Hour Allocation:** Divides available study hours equally among multiple subjects.
+3. **Conversation Memory:** Remembers information shared earlier in the conversation.
+4. **Study Suggestions:** Provides practical tips to improve study habits and productivity.
+5. **Tool Usage Display:** Shows which tools were used to generate an answer.
+6. **Out-of-Scope Handling:** Politely declines questions unrelated to studying.
+7. **Invalid Input Handling:** Handles incorrect exam dates and invalid study-hour inputs.
+8. **Gemini API Key Input:** Users can enter their own Gemini API key through a password-protected input.
+9. **Clear Chat:** Allows users to clear their conversation and start again.
 
-| Document | Pages used | Source |
-|---|---:|---|
-| Financial Awareness Messages (FAME) | 16 selected pages | [Official RBI PDF](https://www.rbi.org.in/commonperson/images/FAME%20Booklet%20second%20edition/FAME%20Booklet%20English/FAME30072020.pdf) |
-| Financial Literacy and Financial Inclusion – Indian Way | 16 pages | [Official RBI PDF](https://rbi.org.in/rbioecdflc2013/Downloads/FL%20and%20FI-Indian%20way.pdf) |
+## 4. Custom Tools
 
-**Total: 32 pages**
+StudyMate AI contains two custom tools developed specifically for study planning.
 
-The FAME document uses selected pages covering interest, inflation, risk, diversification, budgeting, saving, borrowing, banking and credit scores.
+### 1. days_until
 
-Both documents are stored in the `knowledge_base/` folder.
+- Accepts an exam date in YYYY-MM-DD format.
+- Calculates the number of days remaining until the exam.
+- Handles invalid dates and past exam dates.
 
-## 4. Main Features
+**Example:** If the exam is 10 days away, the tool returns the remaining number of days.
 
-1. **Question Answering:** Users can ask questions about personal finance.
-2. **Source-Based Answers:** Answers are generated using information retrieved from the knowledge base.
-3. **Source Citations:** Users can view the document name and page number used for an answer.
-4. **Fallback Response:** If the answer is not available in the retrieved information, the chatbot is instructed to say: "I don't have that information in the documents."
-5. **Gemini API Key Input:** Users can enter their own Gemini API key through a password-protected input.
-6. **Document Upload:** Users can upload their own PDF, TXT or Markdown files.
-7. **Sample Documents:** If users do not upload documents, FinanceWise uses the sample documents provided in the project.
-8. **Suggested Questions:** Users can click suggested questions to get started.
-9. **Clear Chat:** Users can clear their conversation.
+### 2. split_study_hours
 
-## 5. Extra Feature
+- Accepts the total available study hours.
+- Accepts a comma-separated list of subjects.
+- Divides the available hours equally among the subjects.
+- Handles invalid study hours and missing subject names.
 
-**Suggested Questions**
+**Example:** 6 hours divided among Maths, Physics and Computer Science gives 2 hours per subject.
 
-FinanceWise provides three suggested questions to help users get started without having to think of a question themselves.
+### Additional Starter Tools
+
+The project also retains two tools from the provided starter code:
+
+- **calculator:** Performs mathematical calculations.
+- **today:** Returns the current date.
+
+## 5. Conversation Memory
+
+StudyMate AI maintains conversation history using Streamlit session state and LangChain message objects.
+
+This allows the assistant to remember information shared earlier in the same conversation.
+
+For example:
+
+- User: My favourite subject is Computer Science. Remember this.
+- User: What is my favourite subject?
+- Assistant: Your favourite subject is Computer Science!
+
+The application keeps the conversation history during the active session and provides a Clear Chat option.
 
 ## 6. How to Run the Project
 
@@ -93,44 +110,73 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-### Step 6: Use FinanceWise
+### Step 6: Use StudyMate AI
 
-1. Enter your Gemini API key.
-2. Click **Process Documents**.
-3. Wait for the knowledge base to be processed.
-4. Ask a personal finance question.
-5. View the answer and its sources.
+1. Open the Streamlit application in your browser.
+2. Enter your Gemini API key in the sidebar.
+3. Start asking study-related questions.
+4. Check the Tools Used section to see which tools were called.
+5. Continue the conversation to test its memory.
 
 ## 7. Project Structure
 
 ```text
 lu03-rag-bot/
 │
-├── knowledge_base/
-│   ├── fame_selected.pdf
-│   └── rbi_2.pdf
-│
 ├── app.py
-├── rag_core.py
-├── requirements.txt
-├── README.md
+├── assistant_core.py
+├── tools.py
 ├── tests.md
-└── .gitignore
+├── README.md
+├── requirements.txt
+├── .gitignore
+│
+├── .venv/
+├── .env
+├── knowledge_base/
+└── other existing project files
 ```
+
+The `.venv`, `.env` and other private or local files should not be committed to GitHub.
 
 ## 8. Security
 
 - Users provide their own Gemini API key.
 - The API key is entered through a password-protected input.
 - The application does not intentionally save the API key to a file.
-- The `.env` file and other private configuration files are excluded from Git using `.gitignore`.
+- Private configuration files are excluded from Git using `.gitignore`.
 
-## 9. Learning Reflection
+## 9. Testing
+
+The application was tested using six scenarios:
+
+1. Exam countdown using the `days_until` tool.
+2. Study-hour allocation using the `split_study_hours` tool.
+3. Conversation memory.
+4. General study question without requiring tools.
+5. Out-of-scope question handling.
+6. Invalid exam date handling.
+
+All six scenarios passed during manual testing.
+
+Refer to `tests.md` for the complete testing documentation.
+
+## 10. Implementation Questions
+
+**1. Why does the application use `MAX_HISTORY = 10` in assistant_core.py?**
+
+It limits the number of previous conversation messages sent to Gemini during each interaction. This allows the assistant to retain recent conversation context without sending the entire conversation history every time.
+
+**2. Why does the application use `MAX_STEPS = 4` in assistant_core.py?**
+
+It limits the number of tool-calling rounds for a single question. This prevents the assistant from repeatedly calling tools without completing its response.
+
+## 11. Learning Reflection
 
 **1. What did I learn from building this project?**
 
-I learned how a RAG application works and how documents can be used to answer questions with the help of AI. I also learned about document loading, text splitting, embeddings, vector stores and retrieving relevant information.
+I learned how to build an AI assistant using the Gemini API and LangChain. I also learned how to create custom Python tools, connect them to a language model, maintain conversation memory and build an interactive application using Streamlit.
 
 **2. What was challenging while building this project?**
 
-Understanding how the different components of a RAG application work together was challenging. I also learned how to process PDF documents, retrieve relevant information and connect the Gemini API with a Streamlit application.
+Understanding how the language model decides when to use tools and how tool responses are returned to the model was challenging. I also learned how to manage conversation history, handle invalid inputs and connect the application to the Gemini API.
